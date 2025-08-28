@@ -4,8 +4,8 @@ import api from '../api/client.js';
 import { useAuth } from '../context/AuthContext.jsx';
 
 export default function Login(){
-  const [email, setEmail] = useState('admin@demo.com');
-  const [clave, setClave] = useState('Admin1234');
+  const [email, setEmail] = useState('');
+  const [clave, setClave] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const { login } = useAuth();
@@ -113,7 +113,7 @@ export default function Login(){
               <input 
                 value={email} 
                 onChange={e => setEmail(e.target.value)} 
-                placeholder="admin@demo.com" 
+                placeholder="correo" 
                 type="email" 
                 required 
                 style={{

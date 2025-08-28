@@ -2,5 +2,8 @@
   "dependencies": {
     "mongodb": "^6.18.0",
     "mongoose": "^8.18.0"
+  },
+  "devDependencies": {
+    "artillery": "^2.0.24"
   }
 }

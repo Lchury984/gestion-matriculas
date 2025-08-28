@@ -10,7 +10,12 @@ async function run(){
   await connectDB();
   await Promise.all([User.deleteMany({}), Student.deleteMany({}), Subject.deleteMany({}), Enrollment.deleteMany({})]);
 
-  const admin = await User.create({ name:'Admin', email:'admin@demo.com', passwordHash: await hashPassword('Admin1234') });
+
+ 
+
+  
+  const admin = await User.create({ name:'Axel', email:'axel@axel.com', passwordHash: await hashPassword('123456') }); //await User.create({ name:'Admin', email:'admin@admin', passwordHash: await hashPassword('Admin1234') });
+  const operador = await User.create({ name:'Christian', email:'christian.marquez@epn.com', passwordHash: await hashPassword('123456') });
 
   const students = await Student.insertMany([
     { cedula:'0101010101', nombres:'Juan', apellidos:'Perez', email:'juan@example.com', telefono:'099111222' },
