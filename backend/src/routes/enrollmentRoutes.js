@@ -1,0 +1,10 @@
+import { Router } from 'express';
+import isAuth from '../middlewares/auth.js';
+import { list,create,update,remove } from '../controllers/enrollmentController.js';
+const router=Router();
+router.use(isAuth);
+router.get('/',list);
+router.post('/',create);
+router.put('/:id',update);
+router.delete('/:id',remove);
+export default router;
