@@ -9,7 +9,13 @@ import errorHandler from './middlewares/error.js';
 
 
 const app = express();
-app.use(cors());
+app.use(cors({
+  origin: [
+    'http://localhost:5173',                    // Desarrollo
+    'https://gestion-matriculas.vercel.app'    // Tu frontend desplegado
+  ],
+  credentials: true  // Para que funcione con Authorization headers
+}));
 app.use(express.json());
 app.use(morgan('dev'));
 
